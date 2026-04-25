@@ -3,9 +3,7 @@ import "./App.css";
 import GameCard from "./components/GameCard";
 import GameModal from "./components/GameModal";
 import { Game } from "./data/games";
-import axios from "axios";
-
-const API_URL = "/api/games?sort-by=popularity";
+import { gamesService } from "./api/gamesService";
 
 export default function App() {
   const [games, setGames] = useState<Game[]>([]);
@@ -15,11 +13,10 @@ export default function App() {
   const [selectedGenre, setSelectedGenre] = useState("All");
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
 
-
   useEffect(() => {
-    axios.get<Game[]>(API_URL)
-      .then((res) => {
-        setGames(res.data);
+    gamesService.getGames()
+      .then((data) => {
+        setGames(data);
         setLoading(false);
       })
       .catch((err) => {

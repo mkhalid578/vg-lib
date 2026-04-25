@@ -1,0 +1,24 @@
+.game-requirement {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid #2a2a3e;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.req-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.req-label {
+  color: #666;
+}
+
+.req-value {
+  color: #ccc;
+  font-weight: 500;
+}

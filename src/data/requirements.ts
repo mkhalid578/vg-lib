@@ -6,4 +6,5 @@ export interface Requirements {
    graphics: string,
    storage: string
   }
+  status: string
 }

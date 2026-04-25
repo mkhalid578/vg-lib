@@ -48,12 +48,12 @@ export default function GameModal({ game, onClose }: Props) {
               <span className="detail-value">{game.release_date}</span>
             </div>
           </div>
+          <GameRequirements id={game.id} />
           <a className="modal-link" href={game.game_url} target="_blank" rel="noopener noreferrer">
             Play Free →
           </a>
         </div>
       </div>
-      <GameRequirements id={game.id} />
     </div>
   );
 }

@@ -4,15 +4,24 @@ import "./GameCard.css";
 
 interface Props {
   game: Game;
+  isFavorite: boolean;
+  onToggleFavorite: (gameId: number) => void;
   onClick: () => void;
 }
 
-export default function GameCard({ game, onClick }: Props) {
+export default function GameCard({ game, isFavorite, onToggleFavorite, onClick }: Props) {
   return (
     <div className="game-card" onClick={onClick}>
       <div className="game-cover">
         <img src={game.thumbnail} alt={game.title} />
         <span className="game-year">{game.release_date.slice(0, 4)}</span>
+        <button
+          className={`fav-btn ${isFavorite ? "fav-btn--active" : ""}`}
+          onClick={(e) => { e.stopPropagation(); onToggleFavorite(game.id); }}
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+        >
+          {isFavorite ? "♥" : "♡"}
+        </button>
       </div>
       <div className="game-info">
         <h3 className="game-title">{game.title}</h3>

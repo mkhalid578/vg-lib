@@ -41,6 +41,33 @@
   font-weight: 600;
 }
 
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  color: #aaa;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, background 0.15s;
+}
+
+.fav-btn:hover {
+  background: rgba(0, 0, 0, 0.85);
+  color: #f87171;
+}
+
+.fav-btn--active {
+  color: #f87171;
+}
+
 .game-info {
   padding: 14px;
   display: flex;
